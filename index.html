@@ -7855,7 +7855,7 @@ function psReadPaymentFields(form){
  const inputs=['psOrderTotal','psDepositReceived','psAdditionalPaid'].map(name=>form.elements.namedItem(name));
  if(inputs.some(input=>!input))return null;
  const numbers=inputs.map(input=>Number(input.value));
- if(numbers.some((n,i)=>!Number.isFinite(n)||n<0||!inputs[i].value.trim()||!/^\\d+(?:\\.\\d{1,2})?$/.test(inputs[i].value.trim()))){alert('Enter valid, non-negative dollar amounts with no more than two decimal places.');return false}
+ if(numbers.some((n,i)=>!Number.isFinite(n)||n<0||!inputs[i].value.trim()||!/^\d+(?:\.\d{1,2})?$/.test(inputs[i].value.trim()))){alert('Enter valid, non-negative dollar amounts with no more than two decimal places.');return false}
  const [total,deposit,other]=numbers.map(psCents);
  if(deposit+other>total){alert('Payments received cannot exceed the order total.');return false}
  return {orderTotal:total/100,depositReceived:deposit/100,additionalPaid:other/100};
