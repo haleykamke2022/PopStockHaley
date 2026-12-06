@@ -7833,8 +7833,7 @@ copyShop=function(){
 
 
 /* PopStock order payment summary and editing 2026-12 */
-function psMoney(n){return 'catch(psError){window.psShowStartupError?.(psError?.stack||psError?.message||psError);psEmergencyRecovery(psError)}if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));</script></body></html>
-+(Number(n)||0).toFixed(2)}
+function psMoney(n){return '$'+(Number(n)||0).toFixed(2)}
 function psCents(n){return Math.round((Number(n)||0)*100)}
 function psOrderMoney(order){
  const total=Math.max(0,psCents(order.orderTotal??order.quotedTotal??0));
